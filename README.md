@@ -4,7 +4,7 @@
 
 **Qualitative analysis on your own machine.**
 
-Free, open source, local-only. [Get started](https://jialiangiiv.github.io/Marginalia/#start)
+Free, open source, local-only. [Get started](https://jialiangiiv.github.io/Marginalia)
 
 <img src="site/screenshot.png" width="800" alt="Marginalia">
 
