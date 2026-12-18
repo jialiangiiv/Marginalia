@@ -28,6 +28,25 @@ h3{margin:24px 0 6px;font-size:19px}h2{font-size:32px;margin:0 0 28px;font-weigh
 ol{padding-left:22px}li{margin:10px 0}
 pre{background:#211f1c;color:#f3efe8;padding:16px;border-radius:8px;overflow:auto;font-size:14px}
 footer{padding:40px 0;color:var(--mute);font:14px system-ui,sans-serif;border-top:1px solid var(--line)}
+
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:70px}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.85);backdrop-filter:blur(8px);margin:0 -24px;padding:16px 24px;border-bottom:1px solid transparent;transition:border-color .2s}
+nav.s{border-color:var(--line)}
+nav a{position:relative}nav div a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
+nav div a:hover::after{transform:scaleX(1)}
+.btn{transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(154,59,46,.25)}.btn.o:hover{background:rgba(154,59,46,.07)}
+.c{transition:transform .2s,box-shadow .2s}.c:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.07)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+code{background:#efeae1;padding:1px 6px;border-radius:4px;font-size:.88em}pre code{background:none;padding:0}
+.shot{box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.hero h1,.hero p,.hero .btn,.hero .shot{animation:up .7s both}
+.hero p{animation-delay:.1s}.hero .btn{animation-delay:.2s}.hero .shot{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.g .rv:nth-child(2){transition-delay:.08s}.g .rv:nth-child(3){transition-delay:.16s}.g .rv:nth-child(4){transition-delay:.08s}.g .rv:nth-child(5){transition-delay:.16s}
+@media(max-width:640px){nav div a{margin-left:12px}.hero{padding:44px 0 32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -41,17 +60,17 @@ footer{padding:40px 0;color:var(--mute);font:14px system-ui,sans-serif;border-to
 <div class="shot"><img src="screenshot.png" alt="Marginalia screenshot"></div>
 </header>
 
-<section id="features"><h2>Features</h2>
+<section id="features"><h2 class="rv">Features</h2>
 <div class="g">
-<div class="c"><h3>Local-only</h3><p>Transcripts, codes and codebooks stay on your machine. Nothing is sent over the network.</p></div>
-<div class="c"><h3>Transcript coding</h3><p>Select text, assign codes, and see every coded segment in context.</p></div>
-<div class="c"><h3>Codebooks</h3><p>Build, edit and share codebooks; import and export them as Excel.</p></div>
-<div class="c"><h3>Interview questions</h3><p>Organise and order your interview questions and analyse by question.</p></div>
-<div class="c"><h3>Compare &amp; accept</h3><p>Compare coders' work and accept changes for a collaborative codebook.</p></div>
-<div class="c"><h3>Portable projects</h3><p>Export a whole project as a single file and back it up easily.</p></div>
+<div class="c rv"><h3>Local-only</h3><p>Transcripts, codes and codebooks stay on your machine. Nothing is sent over the network.</p></div>
+<div class="c rv"><h3>Transcript coding</h3><p>Select text, assign codes, and see every coded segment in context.</p></div>
+<div class="c rv"><h3>Codebooks</h3><p>Build, edit and share codebooks; import and export them as Excel.</p></div>
+<div class="c rv"><h3>Interview questions</h3><p>Organise and order your interview questions and analyse by question.</p></div>
+<div class="c rv"><h3>Compare &amp; accept</h3><p>Compare coders' work and accept changes for a collaborative codebook.</p></div>
+<div class="c rv"><h3>Portable projects</h3><p>Export a whole project as a single file and back it up easily.</p></div>
 </div></section>
 
-<section id="start"><h2>Get started</h2>
+<section id="start"><h2 class="rv">Get started</h2>
 <h3>1. Install</h3>
 <p>Install <a href="https://nodejs.org">Node.js</a> (LTS), then <a href="https://github.com/jialiangiiv/Marginalia/archive/refs/heads/main.zip">download Marginalia</a> and unzip it. Double-click <code>start-mac.command</code> (macOS) or <code>start-windows.bat</code> (Windows). The first run takes a minute or two; then Marginalia opens at <code>http://localhost:4000</code>. Keep the terminal window open while you work.</p>
 <h3>2. Workflow</h3>
@@ -81,11 +100,11 @@ footer{padding:40px 0;color:var(--mute);font:14px system-ui,sans-serif;border-to
 <p style="color:var(--mute);font-size:15px">Back up the <code>backend/data</code> folder before reinstalling; it holds all your projects.</p>
 </section>
 
-<section id="cite"><h2>Cite</h2>
+<section id="cite" class="rv"><h2>Cite</h2>
 <p>If you use Marginalia in your research, please cite it as:</p>
 <pre>Jialiang Yan. 2026. Marginalia: a local-only tool for codebook-based thematic analysis. https://github.com/jialiangiiv/Marginalia</pre></section>
 
-<section id="reference"><h2>Reference</h2>
+<section id="reference" class="rv"><h2>Reference</h2>
 <p>Marginalia supports <em>codebook-based</em> thematic analysis, as described in:</p>
 <p>Virginia Braun and Victoria Clarke. 2022. Conceptual and design thinking for thematic analysis. <em>Qualitative Psychology</em>, 9(1), 3–26. <a href="https://doi.org/10.1037/qup0000196">doi:10.1037/qup0000196</a></p></section>
 
@@ -94,5 +113,11 @@ footer{padding:40px 0;color:var(--mute);font:14px system-ui,sans-serif;border-to
 <div><a href="https://github.com/jialiangiiv/Marginalia">Source code on GitHub</a> · <a href="https://github.com/jialiangiiv/Marginalia/issues">Contact / report an issue</a></div>
 </footer>
 </div>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>8),{passive:true});
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.textContent='Copy';b.style.cssText='position:absolute;top:8px;right:8px;font:13px system-ui;padding:3px 10px;border-radius:6px;border:1px solid #555;background:#333;color:#eee;cursor:pointer';p.style.position='relative';p.appendChild(b);b.onclick=()=>navigator.clipboard.writeText(p.firstChild.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})});
+</script>
 </body>
 </html>
