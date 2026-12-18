@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marginalia — qualitative analysis on your own machine</title>
+<meta name="description" content="Marginalia is a free, local-only tool for codebook-based thematic analysis of interview transcripts.">
+<style>
+:root{--ink:#1d1b18;--mute:#6b665e;--bg:#faf8f4;--card:#fff;--accent:#9a3b2e;--line:#e6e1d8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Georgia,"Iowan Old Style",serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.w{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-family:system-ui,sans-serif;font-size:15px}
+nav b{font:600 22px Georgia,serif}nav a{margin-left:20px;text-decoration:none;color:var(--ink)}
+.hero{text-align:center;padding:72px 0 48px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0 0 20px;font-weight:600}
+.hero p{max-width:640px;margin:0 auto 32px;color:var(--mute);font-size:20px}
+.btn{display:inline-block;padding:12px 26px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font:600 16px system-ui,sans-serif;margin:4px}
+.btn.o{background:none;color:var(--accent);border:1.5px solid var(--accent)}
+.shot{margin:40px auto 0;aspect-ratio:16/9;max-width:900px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mute);font:15px system-ui,sans-serif;background:var(--card)}
+.shot img{width:100%;border-radius:10px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h3{margin:24px 0 6px;font-size:19px}h2{font-size:32px;margin:0 0 28px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.c h3{margin:0 0 8px;font-size:19px}.c p{margin:0;color:var(--mute);font-size:16px}
+ol{padding-left:22px}li{margin:10px 0}
+pre{background:#211f1c;color:#f3efe8;padding:16px;border-radius:8px;overflow:auto;font-size:14px}
+footer{padding:40px 0;color:var(--mute);font:14px system-ui,sans-serif;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b>Marginalia</b><div><a href="#features">Features</a><a href="#start">Get started</a><a href="#cite">Cite</a><a href="#reference">Reference</a></div></nav>
+
+<header class="hero">
+<h1>Qualitative analysis<br>on your own machine.</h1>
+<p>Marginalia is a free, open-source tool for coding interview transcripts, building codebooks and developing themes. Your data never leaves your computer.</p>
+<a class="btn" href="#start">Get started</a>
+<div class="shot"><!-- replace with <img src="screenshot.png" alt="Marginalia screenshot"> -->Screenshot placeholder</div>
+</header>
+
+<section id="features"><h2>Features</h2>
+<div class="g">
+<div class="c"><h3>Local-only</h3><p>Transcripts, codes and codebooks stay on your machine. Nothing is sent over the network.</p></div>
+<div class="c"><h3>Transcript coding</h3><p>Select text, assign codes, and see every coded segment in context.</p></div>
+<div class="c"><h3>Codebooks</h3><p>Build, edit and share codebooks; import and export them as Excel.</p></div>
+<div class="c"><h3>Interview questions</h3><p>Organise and order your interview questions and analyse by question.</p></div>
+<div class="c"><h3>Compare &amp; accept</h3><p>Compare coders' work and accept changes for a collaborative codebook.</p></div>
+<div class="c"><h3>Portable projects</h3><p>Export a whole project as a single file and back it up easily.</p></div>
+</div></section>
+
+<section id="start"><h2>Get started</h2>
+<h3>1. Install</h3>
+<p>Install <a href="https://nodejs.org">Node.js</a> (LTS), then <a href="https://github.com/jialiangiiv/Marginalia/archive/refs/heads/main.zip">download Marginalia</a> and unzip it. Double-click <code>start-mac.command</code> (macOS) or <code>start-windows.bat</code> (Windows). The first run takes a minute or two; then Marginalia opens at <code>http://localhost:4000</code>. Keep the terminal window open while you work.</p>
+<h3>2. Workflow</h3>
+<ol>
+<li><b>Set up your project.</b> Name it, add Research Questions, and add Interview Questions under each, or import them from a JSON file (below).</li>
+<li><b>Add transcripts.</b> Upload files named like <code>P1.docx</code> (a "P" + number; .docx or .pdf).</li>
+<li><b>Code.</b> Open a transcript, pick the Interview Question you are coding against, highlight text, and tag it with a code (name + definition).</li>
+<li><b>Compare &amp; agree.</b> Share codebooks between coders, accept the codes you want, and merge into one agreed codebook.</li>
+<li><b>Export.</b> Export the codebook as Excel, or export the project setup as JSON to reuse in a new study.</li>
+</ol>
+<h3>3. Import a project from JSON</h3>
+<p>Import carries over setup only: Research Questions and Interview Questions. Transcripts and codebooks are never included. Save the template as a <code>.json</code> file and use it on the "New Project" screen's "Import Existing Project" card. Each <code>research_question_id</code> must match an <code>id</code> in <code>researchQuestions</code>; these ids are local placeholders and the app assigns its own on import.</p>
+<pre>{
+  "project": { "name": "My Project Name", "description": "Optional description", "highlight_color": "#b0461d" },
+  "researchQuestions": [
+    { "id": "rq1", "label": "RQ1", "text": "What are the...", "notes": null }
+  ],
+  "interviewQuestions": [
+    {
+      "id": "iq1", "research_question_id": "rq1", "label": "IQ1.1",
+      "text": "Can you tell me about...", "description": null,
+      "smallest_component": null, "selection_criterion_definition": null,
+      "level_of_abstraction": null
+    }
+  ]
+}</pre>
+<p style="color:var(--mute);font-size:15px">Back up the <code>backend/data</code> folder before reinstalling; it holds all your projects.</p>
+</section>
+
+<section id="cite"><h2>Cite</h2>
+<p>If you use Marginalia in your research, please cite it as:</p>
+<pre>Jialiang Yan. 2026. Marginalia: a local-only tool for codebook-based thematic analysis. https://github.com/jialiangiiv/Marginalia</pre></section>
+
+<section id="reference"><h2>Reference</h2>
+<p>Marginalia supports <em>codebook-based</em> thematic analysis, as described in:</p>
+<p>Virginia Braun and Victoria Clarke. 2022. Conceptual and design thinking for thematic analysis. <em>Qualitative Psychology</em>, 9(1), 3–26. <a href="https://doi.org/10.1037/qup0000196">doi:10.1037/qup0000196</a></p></section>
+
+<footer>
+<div>© 2026 Jialiang Yan · MIT License</div>
+<div><a href="https://github.com/jialiangiiv/Marginalia">Source code on GitHub</a> · <a href="https://github.com/jialiangiiv/Marginalia/issues">Contact / report an issue</a></div>
+</footer>
+</div>
+</body>
+</html>
